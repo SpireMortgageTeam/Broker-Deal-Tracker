@@ -1,0 +1,18 @@
+# Netlify build settings for Broker-Deal-Tracker (site: spirebrokertracker).
+#
+# Vercel ignores this file, so the live Vercel deployment keeps building
+# exactly as before. The app lives in spire-tracker/, the same Root Directory
+# the Vercel project uses. Netlify applies its Next.js adapter (OpenNext)
+# automatically; it is not pinned on purpose, per Netlify's docs.
+#
+# Env vars (KV_REST_API_URL, KV_REST_API_TOKEN, TEAM_PASSWORD, SESSION_SECRET,
+# APP_URL, RESEND_API_KEY, ...) are set in the Netlify UI, never in this file.
+
+[build]
+  base = "spire-tracker"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Match the Node.js major version the Vercel project uses (24.x).
+  NODE_VERSION = "24"
